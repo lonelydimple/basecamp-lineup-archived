@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Basecamp Lineup: Show Archived Projects",
+  "version": "1.0.0",
+  "description": "Adds a toggle to the Basecamp Lineup that shows archived projects on the timeline.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://3.basecamp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://3.basecamp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://github.com/lonelydimple/basecamp-lineup-archived"
+}

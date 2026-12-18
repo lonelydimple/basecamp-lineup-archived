@@ -1,0 +1,24 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag matches manifest version
+        run: |
+          v=$(jq -r .version manifest.json)
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} != manifest v$v"; exit 1; }
+      - name: Build zip
+        run: |
+          mkdir -p dist/basecamp-lineup-archived
+          cp -r manifest.json content.js content.css icons LICENSE dist/basecamp-lineup-archived/
+          (cd dist && zip -r ../basecamp-lineup-archived.zip basecamp-lineup-archived)
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" basecamp-lineup-archived.zip --generate-notes --title "$GITHUB_REF_NAME"
